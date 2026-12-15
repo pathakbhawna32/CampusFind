@@ -1,0 +1,415 @@
+
+/* ==============================
+   CampusFind Authentication
+   ============================== */
+
+.cf-auth-page {
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(100vh - 80px);
+  margin: 0;
+  padding: 45px 20px;
+  border-radius: 0 !important;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at top left,
+      #25234b 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      #392044 0%,
+      transparent 45%
+    ),
+    #0b0d19;
+
+  color: #ffffff;
+}
+
+.cf-auth-page * {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   Background Glow
+   ============================== */
+
+.cf-auth-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.glow-one {
+  background: #6366f1;
+  top: 0;
+  left: 0;
+}
+
+.glow-two {
+  background: #ec4899;
+  bottom: 0;
+  right: 0;
+}
+
+/* ==============================
+   Main Wrapper
+   ============================== */
+
+.cf-auth-wrapper {
+  width: 100%;
+  max-width: 430px;
+  position: relative;
+  z-index: 1;
+  animation: cfAuthFade 0.6s ease;
+}
+
+/* ==============================
+   Logo
+   ============================== */
+
+.cf-auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 26px;
+  text-decoration: none;
+}
+
+.cf-auth-brand svg {
+  color: #a78bfa;
+}
+
+.cf-auth-brand span {
+  color: #a78bfa;
+}
+
+.cf-auth-brand:hover {
+  color: #ffffff;
+}
+
+/* ==============================
+   Form Card
+   ============================== */
+
+.cf-auth-card {
+  width: 100%;
+  padding: 34px;
+  border-radius: 22px;
+
+  background: rgba(23, 26, 43, 0.95);
+  border: 1px solid rgba(167, 139, 250, 0.18);
+
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* ==============================
+   Heading
+   ============================== */
+
+.cf-auth-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.cf-auth-heading h1 {
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 750;
+  margin: 0 0 8px;
+  letter-spacing: -1px;
+}
+
+.cf-auth-heading p {
+  font-size: 14px;
+  color: #9ca3af;
+  margin: 0;
+}
+
+/* ==============================
+   Form Groups
+   ============================== */
+
+.cf-auth-group {
+  margin-bottom: 20px;
+}
+
+.cf-auth-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e5e7eb;
+  margin-bottom: 8px;
+}
+
+/* ==============================
+   Input Fields
+   ============================== */
+
+.cf-auth-input {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 14px;
+
+  background: #101321;
+  border: 1px solid #303449;
+  border-radius: 10px;
+
+  transition: 0.25s ease;
+}
+
+.cf-auth-input:focus-within {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+.cf-auth-input svg {
+  color: #929bb2;
+  flex-shrink: 0;
+}
+
+.cf-auth-input input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.cf-auth-input input::placeholder {
+  color: #747e96;
+}
+
+.cf-auth-input input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #101321 inset;
+  -webkit-text-fill-color: #ffffff;
+}
+
+/* ==============================
+   Show and Hide Password
+   ============================== */
+
+.cf-password-toggle {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  cursor: pointer;
+  color: #929bb2;
+}
+
+.cf-password-toggle:hover svg {
+  color: #c4b5fd;
+}
+
+.cf-password-hint {
+  display: block;
+  margin-top: 6px;
+  color: #9ca3af;
+  font-size: 11px;
+}
+
+/* ==============================
+   Gradient Submit Button
+   ============================== */
+
+.cf-auth-submit {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 5px;
+
+  background: linear-gradient(
+    110deg,
+    #6366f1,
+    #a855f7,
+    #ec4899
+  );
+
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  transition: 0.3s ease;
+}
+
+.cf-auth-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.3);
+}
+
+.cf-auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   Login and Signup Links
+   ============================== */
+
+.cf-auth-switch {
+  margin: 24px 0 0;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.cf-auth-switch a {
+  color: #c084fc;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cf-auth-switch a:hover {
+  color: #e879f9;
+  text-decoration: underline;
+}
+
+/* ==============================
+   Back to Home
+   ============================== */
+
+.cf-back-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  margin-top: 24px;
+  font-size: 13px;
+  color: #a1a1aa;
+  text-decoration: none;
+}
+
+.cf-back-home:hover {
+  color: #ffffff;
+}
+
+/* ==============================
+   Error Message
+   ============================== */
+
+.cf-auth-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+/* ==============================
+   Animations
+   ============================== */
+
+.cf-auth-spinner {
+  animation: cfSpin 1s linear infinite;
+}
+
+@keyframes cfSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cfAuthFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   Keyboard Accessibility
+   ============================== */
+
+.cf-auth-page button:focus-visible,
+.cf-auth-page a:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 4px;
+}
+
+/* ==============================
+   Mobile Responsive Design
+   ============================== */
+
+@media (max-width: 576px) {
+  .cf-auth-page {
+    width: 100%;
+    max-width: 100%;
+    min-height: calc(100vh - 80px);
+    margin: 0;
+    padding: 30px 12px;
+    border-radius: 0 !important;
+  }
+
+  .cf-auth-wrapper {
+    width: 100%;
+  }
+
+  .cf-auth-card {
+    padding: 25px 20px;
+  }
+
+  .cf-auth-heading h1 {
+    font-size: 26px;
+  }
+
+  .cf-auth-brand {
+    font-size: 24px;
+  }
+}
+
+/* ==============================
+   Reduced Motion
+   ============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-auth-wrapper {
+    animation: none;
+  }
+
+  .cf-auth-submit,
+  .cf-auth-input {
+    transition: none;
+  }
+}
+
+.cf-role-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}.cf-role-picker button{padding:13px 6px;border:1px solid #303449;border-radius:10px;background:#101321;color:#c4b5fd;font-weight:600}.cf-role-picker button[aria-pressed=true]{background:#30254d;border-color:#a78bfa;color:white}
